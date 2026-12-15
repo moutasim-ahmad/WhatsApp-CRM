@@ -23,6 +23,7 @@ export const RECOVERY_VARIABLES = [
   'first_name',
   'customer_name',
   'checkout_url',
+  'checkout_path',
   'total',
   'currency',
   'items',
@@ -47,6 +48,16 @@ export function formatMoney(amount: number, currency: string | null): string {
   return `${amount.toFixed(2)}${currency ? ` ${currency}` : ''}`
 }
 
+export function checkoutPath(url: string | null): string {
+  if (!url) return ''
+  try {
+    const u = new URL(url)
+    return `${u.pathname}${u.search}`.replace(/^\/+/, '')
+  } catch {
+    return ''
+  }
+}
+
 export function variableValue(name: string, src: RecoveryVariableSource): string {
   switch (name) {
     case 'first_name':
@@ -55,6 +66,10 @@ export function variableValue(name: string, src: RecoveryVariableSource): string
       return (src.customer_name || '').trim()
     case 'checkout_url':
       return src.recovery_url || ''
+    case 'checkout_path':
+      // For a template URL button defined as "https://your-store.com/{{1}}":
+      // everything after the host, without the leading slash.
+      return checkoutPath(src.recovery_url)
     case 'total':
       return formatMoney(src.total_price, src.currency)
     case 'currency':

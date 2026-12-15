@@ -53,6 +53,16 @@ describe('validateSettings', () => {
     expect(r.ok && r.value.default_country_code).toBe('44')
     expect(validateSettings({ default_country_code: '0x' }).ok).toBe(false)
   })
+  it('keeps button and header values, drops blank buttons, rejects bad indexes', () => {
+    const r = validateSettings({
+      steps: [{ ...step(60), header_text: '{{store_name}}', button_params: { '0': '{{checkout_path}}', '1': ' ' } }],
+    })
+    expect(r.ok && r.value.steps[0]).toMatchObject({
+      header_text: '{{store_name}}',
+      button_params: { '0': '{{checkout_path}}' },
+    })
+    expect(validateSettings({ steps: [{ ...step(60), button_params: { x: 'a' } }] }).ok).toBe(false)
+  })
   it('settingsFromRow degrades to disabled on a bad row instead of throwing', () => {
     expect(settingsFromRow(null)).toEqual(DEFAULT_SETTINGS)
     const s = settingsFromRow({ enabled: true, steps: [{ nope: 1 }] })
@@ -143,6 +153,11 @@ describe('variables', () => {
     expect(renderParam('{{item_count}}', src)).toBe('5')
     expect(renderParam('{{items}}', src)).toBe('Tee x2, Cap, Sock +1 more')
     expect(renderParam('{{store_name}}', src)).toBe('Acme')
+  })
+  it('checkout_path is the URL suffix for a dynamic URL button', () => {
+    expect(renderParam('{{checkout_path}}', { ...src, recovery_url: 'https://s.myshopify.com/123/checkouts/ac/abc/recover?key=k' }))
+      .toBe('123/checkouts/ac/abc/recover?key=k')
+    expect(renderParam('{{checkout_path}}', { ...src, recovery_url: 'not a url' })).toBe('-')
   })
   it('uses the fallback for empty values, and never emits an empty param', () => {
     const empty = { ...src, first_name: null }

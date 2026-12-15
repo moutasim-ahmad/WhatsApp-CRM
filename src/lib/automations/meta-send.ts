@@ -53,6 +53,10 @@ interface SendTemplateArgs {
   templateName: string
   language?: string
   params?: string[]
+  /** Value for a TEXT header's {{1}}, when the template has one. */
+  headerText?: string
+  /** URL-button suffixes / copy codes keyed by button index. */
+  buttonParams?: Record<number, string>
 }
 
 export async function engineSendText(args: SendTextArgs): Promise<{ whatsapp_message_id: string }> {
@@ -153,6 +157,14 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
         language: input.language,
         template: templateRow ?? undefined,
         params: input.params,
+        messageParams:
+          input.headerText !== undefined || input.buttonParams !== undefined
+            ? {
+                body: input.params,
+                headerText: input.headerText,
+                buttonParams: input.buttonParams,
+              }
+            : undefined,
       })
       return r.messageId
     }

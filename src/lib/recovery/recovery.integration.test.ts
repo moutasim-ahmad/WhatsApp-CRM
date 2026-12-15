@@ -96,7 +96,13 @@ describe.skipIf(!URL_ || !JWT || !ACCOUNT)('checkout recovery (integration)', ()
       require_marketing_consent: true,
       min_cart_value: 0,
       steps: [
-        { delay_minutes: 60, template_name: 'cart_one', language: 'en_US', params: ['{{first_name|there}}', '{{checkout_url}}'] },
+        {
+          delay_minutes: 60,
+          template_name: 'cart_one',
+          language: 'en_US',
+          params: ['{{first_name|there}}', '{{checkout_url}}'],
+          button_params: { '0': '{{checkout_path}}' },
+        },
         { delay_minutes: 1440, template_name: 'cart_two', language: 'en_US', params: ['{{total}}'] },
       ],
     })
@@ -117,6 +123,7 @@ describe.skipIf(!URL_ || !JWT || !ACCOUNT)('checkout recovery (integration)', ()
       templateName: 'cart_one',
       language: 'en_US',
       params: ['Sam', 'https://a.myshopify.com/r/tok-a'],
+      buttonParams: { 0: 'r/tok-a' },
     })
     expect(call.conversationId).toBeTruthy()
 

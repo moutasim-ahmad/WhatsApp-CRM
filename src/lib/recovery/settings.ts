@@ -20,6 +20,14 @@ export interface RecoveryStep {
   language: string
   /** Body parameters in {{1}}, {{2}}… order. Each may use variables. */
   params: string[]
+  /** TEXT header {{1}} value, for templates whose header has a variable. */
+  header_text?: string
+  /**
+   * Per-button values keyed by button index ("0", "1"…): the URL suffix
+   * for a dynamic URL button (usually "{{checkout_path}}"), or a code
+   * for a COPY_CODE button.
+   */
+  button_params?: Record<string, string>
 }
 
 export interface RecoverySettings {
@@ -91,7 +99,30 @@ export function validateStep(raw: unknown, index: number): RecoveryStep | string
     params.push(p)
   }
 
-  return { delay_minutes: delay, template_name: name, language, params }
+  const out: RecoveryStep = { delay_minutes: delay, template_name: name, language, params }
+
+  if (raw.header_text !== undefined && raw.header_text !== null && raw.header_text !== '') {
+    if (typeof raw.header_text !== 'string' || !raw.header_text.trim()) {
+      return `${label}: header value must be text`
+    }
+    if (raw.header_text.length > MAX_PARAM_LENGTH) return `${label}: header value is too long`
+    out.header_text = raw.header_text
+  }
+
+  if (raw.button_params !== undefined && raw.button_params !== null) {
+    if (!isObject(raw.button_params)) return `${label}: button values must be an object`
+    const buttons: Record<string, string> = {}
+    for (const [k, v] of Object.entries(raw.button_params)) {
+      if (!/^[0-9]$/.test(k)) return `${label}: button index must be 0-9`
+      if (typeof v !== 'string') return `${label}: button values must be text`
+      if (!v.trim()) continue
+      if (v.length > MAX_PARAM_LENGTH) return `${label}: a button value is too long`
+      buttons[k] = v
+    }
+    if (Object.keys(buttons).length) out.button_params = buttons
+  }
+
+  return out
 }
 
 export function validateSettings(raw: unknown): ValidationResult {

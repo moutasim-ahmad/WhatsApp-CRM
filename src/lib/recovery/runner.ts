@@ -32,7 +32,7 @@ import {
 } from './checkout'
 import { loadRecoverySettings } from './store'
 import type { RecoverySettings } from './settings'
-import { renderParams } from './variables'
+import { renderParam, renderParams } from './variables'
 
 export const OPT_OUT_TAG = 'opt-out'
 
@@ -168,7 +168,7 @@ async function processOne(
 
   const step = settings.steps[d.stepIndex]
   const storeName = await resolveStoreName(db, row, storeNames)
-  const params = renderParams(step.params, {
+  const vars = {
     first_name: row.first_name,
     customer_name: row.customer_name,
     total_price: Number(row.total_price),
@@ -176,7 +176,15 @@ async function processOne(
     line_items: row.line_items ?? [],
     recovery_url: row.recovery_url,
     store_name: storeName,
-  })
+  }
+  const params = renderParams(step.params, vars)
+
+  const buttonParams = step.button_params
+    ? Object.fromEntries(
+        Object.entries(step.button_params).map(([k, v]) => [Number(k), renderParam(v, vars)]),
+      )
+    : undefined
+  const headerText = step.header_text ? renderParam(step.header_text, vars) : undefined
 
   let contactId: string | null = existing?.id ?? null
   try {
@@ -196,6 +204,8 @@ async function processOne(
       templateName: step.template_name,
       language: step.language,
       params,
+      headerText,
+      buttonParams,
     })
     await db.from('checkout_recovery_attempts').insert({
       account_id: row.account_id,
