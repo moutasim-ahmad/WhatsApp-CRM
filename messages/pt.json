@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configurações",
-    "menuSignOut": "Sair"
+    "menuSignOut": "Sair",
+    "recovery": "Recuperar carrinhos"
   },
   "Header": {
     "dashboard": "Painel",
@@ -3035,6 +3036,123 @@
       "submitFailed": "Falha ao enviar o modelo.",
       "metaApiStatus": "Erro da API da Meta: {status}",
       "syncFailed": "Falha ao sincronizar os modelos"
+    }
+  },
+  "Recovery": {
+    "title": "Recuperar carrinhos",
+    "subtitle": "Recupere checkouts abandonados com mensagens de WhatsApp enviadas do seu próprio número do WhatsApp Business.",
+    "setup": {
+      "title": "Comece em três passos",
+      "step1": "Crie e aprove um modelo de Marketing em Configurações → Modelos (por exemplo: \"Oi '{{'1'}}', você deixou algo no carrinho\" com um botão \"Finalizar pedido\").",
+      "step2": "Conecte sua loja Shopify (ou envie carrinhos de qualquer plataforma pela API) na aba Conexões.",
+      "step3": "Monte sua sequência de acompanhamento na aba Sequência e ative a recuperação."
+    },
+    "tabs": {
+      "overview": "Visão geral",
+      "checkouts": "Checkouts",
+      "sequence": "Sequência",
+      "connections": "Conexões"
+    },
+    "status": {
+      "pending": "Aguardando",
+      "contacted": "Contatado",
+      "recovered": "Recuperado",
+      "exhausted": "Sem pedido",
+      "skipped": "Ignorado"
+    },
+    "skip": {
+      "no_phone": "O checkout não tem telefone",
+      "invalid_phone": "Telefone fora do formato internacional (defina um código de país padrão)",
+      "no_consent": "O cliente não aceitou receber marketing",
+      "below_minimum": "Carrinho abaixo do valor mínimo",
+      "no_recovery_url": "Não há link de checkout para enviar",
+      "recovery_disabled": "A recuperação estava desativada",
+      "sequence_complete": "Sequência concluída",
+      "opted_out": "O contato tem a etiqueta opt-out",
+      "send_failed": "Todos os envios falharam",
+      "store_uninstalled": "A loja desinstalou o app",
+      "store_disconnected": "Loja desconectada"
+    },
+    "stats": {
+      "last30": "Últimos 30 dias",
+      "abandoned": "Checkouts abandonados",
+      "messaged": "Receberam WhatsApp",
+      "recovered": "Recuperados após WhatsApp",
+      "recoveredTotal": "{count} recuperados no total",
+      "rate": "Taxa de recuperação",
+      "recoveredValue": "Receita recuperada"
+    },
+    "table": {
+      "filterAll": "Todos os status",
+      "empty": "Ainda não há checkouts. Eles aparecem aqui assim que sua loja informar um.",
+      "customer": "Cliente",
+      "phone": "Telefone",
+      "value": "Valor do carrinho",
+      "status": "Status",
+      "messages": "Enviadas",
+      "detail": "Detalhe",
+      "created": "Criado",
+      "recoveredFor": "Pedido realizado: {amount}",
+      "nextAt": "Próximo acompanhamento {date, date, medium} {date, time, short}"
+    },
+    "sequence": {
+      "rulesTitle": "Regras",
+      "rulesDesc": "Quem recebe um acompanhamento.",
+      "enabled": "Enviar mensagens de recuperação",
+      "enabledHint": "Desativado, nada é enviado e os checkouts pendentes são marcados como ignorados.",
+      "consent": "Enviar apenas para clientes que aceitaram marketing",
+      "consentHint": "Recomendado. O WhatsApp exige consentimento para mensagens de marketing; enviar sem ele gera denúncias e restrições ao número.",
+      "minValue": "Valor mínimo do carrinho",
+      "countryCode": "Código de país padrão",
+      "countryCodeHint": "Usado só para telefones digitados sem o prefixo +. Deixe vazio para ignorá-los.",
+      "stepsTitle": "Sequência de acompanhamento",
+      "stepsDesc": "Cada espera conta a partir do abandono do checkout. A sequência para assim que um pedido é feito.",
+      "noTemplates": "Você ainda não tem modelos aprovados. Mensagens de recuperação iniciam conversas, então o WhatsApp só permite modelos aprovados.",
+      "stepLabel": "Acompanhamento {n}",
+      "removeStep": "Remover acompanhamento",
+      "sendAfter": "Enviar após",
+      "unit": "Unidade",
+      "minutes": "minutos",
+      "hours": "horas",
+      "days": "dias",
+      "template": "Modelo",
+      "chooseTemplate": "Escolha um modelo",
+      "templateMissing": "Este modelo não está aprovado ou não existe mais. Escolha outro.",
+      "headerValue": "Valor do cabeçalho",
+      "bodyValue": "Valor para '{{'{name}'}}'",
+      "urlButtonValue": "Link do botão \"{label}\"",
+      "codeButtonValue": "Código do botão \"{label}\"",
+      "addStep": "Adicionar acompanhamento",
+      "save": "Salvar",
+      "saved": "Configurações de recuperação salvas",
+      "saveFailed": "Não foi possível salvar as configurações",
+      "variablesTitle": "Variáveis disponíveis",
+      "variablesHint": "Adicione um valor alternativo após uma barra, ex. '{{'first_name|there'}}'. Para um botão URL definido como https://sua-loja.com/'{{'1'}}', use '{{'checkout_path'}}'."
+    },
+    "connections": {
+      "shopifyTitle": "Shopify",
+      "shopifyDesc": "Conecte uma loja para receber checkouts abandonados e pedidos automaticamente.",
+      "active": "Conectada",
+      "inactive": "Desconectada",
+      "connect": "Conectar loja",
+      "disconnect": "Desconectar",
+      "disconnectConfirm": "Desconectar esta loja? Os acompanhamentos pendentes dela serão interrompidos.",
+      "disconnected": "Loja desconectada",
+      "disconnectFailed": "Não foi possível desconectar a loja",
+      "notConfigured": "O Shopify ainda não está configurado neste servidor. O administrador precisa adicionar SHOPIFY_API_KEY e SHOPIFY_API_SECRET.",
+      "adminOnly": "Somente administradores e proprietários podem conectar ou desconectar lojas.",
+      "apiTitle": "Qualquer outra loja (API)",
+      "apiDesc": "WooCommerce, carrinhos próprios e outras plataformas podem enviar checkouts com uma chave de API com o escopo checkouts:write (Configurações → Chaves de API)."
+    },
+    "callback": {
+      "connected": "Loja Shopify conectada",
+      "shop_taken": "Essa loja já está conectada a outra conta",
+      "invalid_state": "A solicitação expirou ou veio de outro navegador. Tente novamente.",
+      "invalid_signature": "Não foi possível verificar a resposta do Shopify. Tente novamente.",
+      "invalid_request": "O Shopify retornou uma resposta incompleta. Tente novamente.",
+      "token_failed": "O Shopify recusou a conexão. Tente novamente.",
+      "save_failed": "Não foi possível salvar a loja. Tente novamente.",
+      "webhooks_failed": "Conectada, mas o Shopify não aceitou as inscrições de eventos. Reconecte a loja."
     }
   }
 }

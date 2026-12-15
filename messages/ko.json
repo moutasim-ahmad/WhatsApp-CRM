@@ -41,7 +41,8 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "recovery": "장바구니 복구"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -3035,6 +3036,123 @@
       "submitFailed": "템플릿을 제출하지 못했습니다.",
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
+    }
+  },
+  "Recovery": {
+    "title": "장바구니 복구",
+    "subtitle": "내 WhatsApp Business 번호로 후속 메시지를 보내 이탈한 결제를 되찾으세요.",
+    "setup": {
+      "title": "세 단계로 시작하기",
+      "step1": "설정 → 템플릿에서 마케팅 템플릿을 만들고 승인받으세요 (예: \"'{{'1'}}'님, 장바구니에 상품이 남아 있어요\" + \"주문 완료\" 버튼).",
+      "step2": "연결 탭에서 Shopify 스토어를 연결하거나 API로 다른 플랫폼의 장바구니를 보내세요.",
+      "step3": "시퀀스 탭에서 후속 메시지 순서를 만들고 복구를 켜세요."
+    },
+    "tabs": {
+      "overview": "개요",
+      "checkouts": "결제",
+      "sequence": "시퀀스",
+      "connections": "연결"
+    },
+    "status": {
+      "pending": "대기 중",
+      "contacted": "연락함",
+      "recovered": "복구됨",
+      "exhausted": "주문 없음",
+      "skipped": "건너뜀"
+    },
+    "skip": {
+      "no_phone": "결제에 전화번호가 없음",
+      "invalid_phone": "국제 형식이 아닌 전화번호 (기본 국가 코드를 설정하세요)",
+      "no_consent": "고객이 마케팅 수신에 동의하지 않음",
+      "below_minimum": "장바구니 금액이 최소 금액 미만",
+      "no_recovery_url": "보낼 결제 링크가 없음",
+      "recovery_disabled": "복구가 꺼져 있었음",
+      "sequence_complete": "시퀀스 완료",
+      "opted_out": "연락처에 opt-out 태그가 있음",
+      "send_failed": "모든 후속 메시지 전송 실패",
+      "store_uninstalled": "스토어가 앱을 삭제함",
+      "store_disconnected": "스토어 연결 해제됨"
+    },
+    "stats": {
+      "last30": "최근 30일",
+      "abandoned": "이탈한 결제",
+      "messaged": "WhatsApp 발송",
+      "recovered": "WhatsApp 후 복구",
+      "recoveredTotal": "총 {count}건 복구",
+      "rate": "복구율",
+      "recoveredValue": "복구된 매출"
+    },
+    "table": {
+      "filterAll": "모든 상태",
+      "empty": "아직 결제가 없습니다. 스토어가 보고하는 즉시 여기에 표시됩니다.",
+      "customer": "고객",
+      "phone": "전화번호",
+      "value": "장바구니 금액",
+      "status": "상태",
+      "messages": "발송",
+      "detail": "상세",
+      "created": "생성일",
+      "recoveredFor": "주문 완료: {amount}",
+      "nextAt": "다음 후속 메시지 {date, date, medium} {date, time, short}"
+    },
+    "sequence": {
+      "rulesTitle": "규칙",
+      "rulesDesc": "후속 메시지를 받을 대상.",
+      "enabled": "복구 메시지 보내기",
+      "enabledHint": "끄면 아무것도 보내지 않으며 예정된 결제는 건너뜀으로 표시됩니다.",
+      "consent": "마케팅에 동의한 고객에게만 보내기",
+      "consentHint": "권장. WhatsApp은 마케팅 메시지에 수신 동의를 요구하며, 동의 없이 보내면 신고되어 번호가 제한됩니다.",
+      "minValue": "최소 장바구니 금액",
+      "countryCode": "기본 국가 코드",
+      "countryCodeHint": "+ 없이 입력된 전화번호에만 사용됩니다. 비워 두면 해당 번호는 건너뜁니다.",
+      "stepsTitle": "후속 메시지 시퀀스",
+      "stepsDesc": "각 대기 시간은 결제 이탈 시점부터 계산됩니다. 주문이 들어오면 즉시 중단됩니다.",
+      "noTemplates": "승인된 템플릿이 없습니다. 복구 메시지는 대화를 시작하므로 WhatsApp은 승인된 템플릿만 허용합니다.",
+      "stepLabel": "후속 메시지 {n}",
+      "removeStep": "후속 메시지 삭제",
+      "sendAfter": "보낼 시점",
+      "unit": "단위",
+      "minutes": "분",
+      "hours": "시간",
+      "days": "일",
+      "template": "템플릿",
+      "chooseTemplate": "템플릿 선택",
+      "templateMissing": "이 템플릿은 승인되지 않았거나 더 이상 존재하지 않습니다. 다른 템플릿을 선택하세요.",
+      "headerValue": "헤더 값",
+      "bodyValue": "'{{'{name}'}}' 값",
+      "urlButtonValue": "\"{label}\" 버튼 링크",
+      "codeButtonValue": "\"{label}\" 버튼 코드",
+      "addStep": "후속 메시지 추가",
+      "save": "저장",
+      "saved": "복구 설정이 저장되었습니다",
+      "saveFailed": "설정을 저장하지 못했습니다",
+      "variablesTitle": "사용 가능한 변수",
+      "variablesHint": "막대 뒤에 대체 값을 넣을 수 있습니다. 예: '{{'first_name|there'}}'. https://your-store.com/'{{'1'}}' 형식의 URL 버튼에는 '{{'checkout_path'}}'를 사용하세요."
+    },
+    "connections": {
+      "shopifyTitle": "Shopify",
+      "shopifyDesc": "스토어를 연결하면 이탈한 결제와 주문을 자동으로 받습니다.",
+      "active": "연결됨",
+      "inactive": "연결 해제됨",
+      "connect": "스토어 연결",
+      "disconnect": "연결 해제",
+      "disconnectConfirm": "이 스토어의 연결을 해제할까요? 예정된 후속 메시지가 중단됩니다.",
+      "disconnected": "스토어 연결이 해제되었습니다",
+      "disconnectFailed": "스토어 연결을 해제하지 못했습니다",
+      "notConfigured": "이 서버에는 아직 Shopify가 설정되지 않았습니다. 관리자가 SHOPIFY_API_KEY와 SHOPIFY_API_SECRET을 추가해야 합니다.",
+      "adminOnly": "관리자와 소유자만 스토어를 연결하거나 해제할 수 있습니다.",
+      "apiTitle": "기타 스토어 (API)",
+      "apiDesc": "WooCommerce, 자체 장바구니 등 다른 플랫폼은 checkouts:write 권한이 있는 API 키로 결제를 보낼 수 있습니다 (설정 → API 키)."
+    },
+    "callback": {
+      "connected": "Shopify 스토어가 연결되었습니다",
+      "shop_taken": "이 스토어는 이미 다른 계정에 연결되어 있습니다",
+      "invalid_state": "요청이 만료되었거나 다른 브라우저에서 왔습니다. 다시 시도하세요.",
+      "invalid_signature": "Shopify 응답을 확인할 수 없습니다. 다시 시도하세요.",
+      "invalid_request": "Shopify가 불완전한 응답을 보냈습니다. 다시 시도하세요.",
+      "token_failed": "Shopify가 연결을 거부했습니다. 다시 시도하세요.",
+      "save_failed": "스토어를 저장하지 못했습니다. 다시 시도하세요.",
+      "webhooks_failed": "연결되었지만 Shopify가 이벤트 구독을 받아들이지 않았습니다. 스토어를 다시 연결하세요."
     }
   }
 }

@@ -275,3 +275,34 @@ describe('runner decide', () => {
     })
   })
 })
+
+import { templateSlots, defaultStepValues } from './template-slots'
+
+describe('templateSlots', () => {
+  it('finds body, header and dynamic button slots', () => {
+    const slots = templateSlots({
+      body_text: 'Hi {{1}}, your {{2}} is waiting',
+      header_type: 'text',
+      header_content: '{{1}} misses you',
+      buttons: [
+        { type: 'URL', text: 'Complete order', url: 'https://shop.example/{{1}}' },
+        { type: 'URL', text: 'Static', url: 'https://shop.example/help' },
+        { type: 'COPY_CODE', text: 'Copy code', example: 'SAVE10' },
+      ],
+    } as never)
+    expect(slots.body).toEqual(['1', '2'])
+    expect(slots.headerVariable).toBe(true)
+    expect(slots.buttons.map((b) => [b.index, b.kind])).toEqual([
+      [0, 'url'],
+      [2, 'copy_code'],
+    ])
+    const d = defaultStepValues(slots)
+    expect(d.params).toEqual(['{{first_name|there}}', '{{items}}'])
+    expect(d.button_params).toEqual({ '0': '{{checkout_path}}' })
+    expect(d.header_text).toBe('{{store_name}}')
+  })
+  it('puts the link in the last body slot when there is no URL button', () => {
+    const d = defaultStepValues(templateSlots({ body_text: 'Hi {{1}} {{2}}', buttons: null } as never))
+    expect(d.params).toEqual(['{{first_name|there}}', '{{checkout_url}}'])
+  })
+})

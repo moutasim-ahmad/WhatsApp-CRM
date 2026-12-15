@@ -41,7 +41,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "recovery": "Cart recovery"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -3035,6 +3036,123 @@
       "submitFailed": "Failed to submit template.",
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
+    }
+  },
+  "Recovery": {
+    "title": "Cart recovery",
+    "subtitle": "Win back abandoned checkouts with WhatsApp follow-ups sent from your own WhatsApp Business number.",
+    "setup": {
+      "title": "Get started in three steps",
+      "step1": "Create and get approval for a Marketing template in Settings → Templates (for example: \"Hi '{{'1'}}', you left something in your cart\" with a \"Complete order\" button).",
+      "step2": "Connect your Shopify store (or send carts from any platform through the API) in the Connections tab.",
+      "step3": "Build your follow-up sequence in the Sequence tab and switch recovery on."
+    },
+    "tabs": {
+      "overview": "Overview",
+      "checkouts": "Checkouts",
+      "sequence": "Sequence",
+      "connections": "Connections"
+    },
+    "status": {
+      "pending": "Waiting",
+      "contacted": "Contacted",
+      "recovered": "Recovered",
+      "exhausted": "No order",
+      "skipped": "Skipped"
+    },
+    "skip": {
+      "no_phone": "No phone number on the checkout",
+      "invalid_phone": "Phone number not in international format (set a default country code)",
+      "no_consent": "Shopper did not accept marketing",
+      "below_minimum": "Cart below the minimum value",
+      "no_recovery_url": "No checkout link to send",
+      "recovery_disabled": "Recovery was switched off",
+      "sequence_complete": "Sequence finished",
+      "opted_out": "Contact is tagged opt-out",
+      "send_failed": "Every follow-up failed to send",
+      "store_uninstalled": "Store uninstalled the app",
+      "store_disconnected": "Store disconnected"
+    },
+    "stats": {
+      "last30": "Last 30 days",
+      "abandoned": "Abandoned checkouts",
+      "messaged": "Sent a WhatsApp",
+      "recovered": "Recovered after WhatsApp",
+      "recoveredTotal": "{count} recovered in total",
+      "rate": "Recovery rate",
+      "recoveredValue": "Recovered revenue"
+    },
+    "table": {
+      "filterAll": "All statuses",
+      "empty": "No checkouts yet. They appear here as soon as your store reports one.",
+      "customer": "Customer",
+      "phone": "Phone",
+      "value": "Cart value",
+      "status": "Status",
+      "messages": "Sent",
+      "detail": "Detail",
+      "created": "Created",
+      "recoveredFor": "Order placed: {amount}",
+      "nextAt": "Next follow-up {date, date, medium} {date, time, short}"
+    },
+    "sequence": {
+      "rulesTitle": "Rules",
+      "rulesDesc": "Who gets a follow-up.",
+      "enabled": "Send recovery messages",
+      "enabledHint": "When off, nothing is sent and due checkouts are marked as skipped.",
+      "consent": "Only message shoppers who accepted marketing",
+      "consentHint": "Recommended. WhatsApp requires opt-in for marketing messages; messaging without it gets numbers reported and restricted.",
+      "minValue": "Minimum cart value",
+      "countryCode": "Default country code",
+      "countryCodeHint": "Used only for phone numbers entered without a + prefix. Leave empty to skip those.",
+      "stepsTitle": "Follow-up sequence",
+      "stepsDesc": "Each delay counts from when the checkout was abandoned. The sequence stops as soon as an order is placed.",
+      "noTemplates": "You have no approved templates yet. Recovery messages start conversations, so WhatsApp only allows approved templates.",
+      "stepLabel": "Follow-up {n}",
+      "removeStep": "Remove follow-up",
+      "sendAfter": "Send after",
+      "unit": "Unit",
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days",
+      "template": "Template",
+      "chooseTemplate": "Choose a template",
+      "templateMissing": "This template is not approved or no longer exists. Choose another one.",
+      "headerValue": "Header value",
+      "bodyValue": "Value for '{{'{name}'}}'",
+      "urlButtonValue": "Link for button \"{label}\"",
+      "codeButtonValue": "Code for button \"{label}\"",
+      "addStep": "Add follow-up",
+      "save": "Save",
+      "saved": "Recovery settings saved",
+      "saveFailed": "Could not save settings",
+      "variablesTitle": "Variables you can use",
+      "variablesHint": "Add a fallback after a bar, e.g. '{{'first_name|there'}}'. For a URL button defined as https://your-store.com/'{{'1'}}', use '{{'checkout_path'}}'."
+    },
+    "connections": {
+      "shopifyTitle": "Shopify",
+      "shopifyDesc": "Connect a store to receive abandoned checkouts and orders automatically.",
+      "active": "Connected",
+      "inactive": "Disconnected",
+      "connect": "Connect store",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect this store? Pending follow-ups for it will stop.",
+      "disconnected": "Store disconnected",
+      "disconnectFailed": "Could not disconnect the store",
+      "notConfigured": "Shopify is not set up on this server yet. The administrator needs to add SHOPIFY_API_KEY and SHOPIFY_API_SECRET.",
+      "adminOnly": "Only admins and owners can connect or disconnect stores.",
+      "apiTitle": "Any other store (API)",
+      "apiDesc": "WooCommerce, custom carts and other platforms can send checkouts with an API key that has the checkouts:write scope (Settings → API keys)."
+    },
+    "callback": {
+      "connected": "Shopify store connected",
+      "shop_taken": "That store is already connected to another account",
+      "invalid_state": "The connection request expired or came from another browser. Try again.",
+      "invalid_signature": "Shopify's response could not be verified. Try again.",
+      "invalid_request": "Shopify returned an incomplete response. Try again.",
+      "token_failed": "Shopify refused the connection. Try again.",
+      "save_failed": "The store could not be saved. Try again.",
+      "webhooks_failed": "Connected, but Shopify did not accept the event subscriptions. Reconnect the store."
     }
   }
 }

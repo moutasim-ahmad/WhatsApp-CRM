@@ -37,6 +37,15 @@ BEGIN
     RAISE EXCEPTION 'the flow-media bucket row was not created (migration 016)';
   END IF;
 
+  -- Checkout recovery (071).
+  IF to_regclass('public.abandoned_checkouts') IS NULL
+     OR to_regclass('public.shopify_stores') IS NULL THEN
+    RAISE EXCEPTION 'checkout recovery tables are missing (migration 071)';
+  END IF;
+  IF to_regprocedure('public.claim_due_checkouts(integer)') IS NULL THEN
+    RAISE EXCEPTION 'claim_due_checkouts() is missing (migration 071)';
+  END IF;
+
   -- Account scoping (017) is load-bearing for every RLS policy.
   IF to_regclass('public.accounts') IS NULL THEN
     RAISE EXCEPTION 'public.accounts is missing — migration 017 did not apply';

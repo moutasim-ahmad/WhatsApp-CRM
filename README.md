@@ -1,3 +1,22 @@
+# WhatsApp CRM for Shopify merchants
+
+Multi-tenant WhatsApp CRM with **abandoned-checkout recovery**. Each client
+account connects its own WhatsApp Business account (Meta bills the
+client directly) and its own Shopify store, or reports carts from any
+platform through the API.
+
+Built on [wacrm](https://github.com/ArnasDon/wacrm) (MIT, © Arnas
+Donauskas). This fork adds:
+
+- **Cart recovery**: Shopify OAuth connection, checkout/order webhooks,
+  up to 5 timed WhatsApp template follow-ups per account, consent and
+  opt-out rules, recovered-revenue reporting (`/recovery`).
+- **`POST /api/v1/checkouts`** for WooCommerce and custom stores.
+
+Setup and behaviour: [docs/shopify-recovery.md](./docs/shopify-recovery.md).
+
+---
+
 # wacrm — open-source WhatsApp CRM
 
 > Free, MIT-licensed, self-hosted CRM for WhatsApp® — shared inbox,
