@@ -14,7 +14,8 @@
     "noAccount": "Don't have an account?",
     "createAccount": "Create account",
     "linkExpired": "That link has expired. For a password reset, use “Forgot password?” to request a new one; if you were confirming your email, sign up again.",
-    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
+    "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from.",
+    "connectShopifyHint": "Sign in or create an account to connect your Shopify store."
   },
   "Sidebar": {
     "title": "CRM Template for WhatsApp",
@@ -2330,7 +2331,8 @@
     "signIn": "Sign in",
     "inviteOnlyTitle": "Invitation required",
     "inviteOnlyDesc": "Accounts are set up by your agency. Ask them for your access link, or ask your team admin for an invite link.",
-    "inviteRejected": "This invitation is no longer valid. Ask your team admin for a new link."
+    "inviteRejected": "This invitation is no longer valid. Ask your team admin for a new link.",
+    "signupClosed": "Sign up isn't available for this email. Contact us and we'll set up your account."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Check your email",

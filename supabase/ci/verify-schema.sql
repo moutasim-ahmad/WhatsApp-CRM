@@ -54,6 +54,9 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'invite-only signup trigger is missing (migration 073)';
   END IF;
+  IF to_regprocedure('public.signup_mode()') IS NULL THEN
+    RAISE EXCEPTION 'signup_mode() is missing (migration 074)';
+  END IF;
   IF to_regclass('public.shopify_app_credentials') IS NULL THEN
     RAISE EXCEPTION 'shopify_app_credentials is missing (migration 073)';
   END IF;

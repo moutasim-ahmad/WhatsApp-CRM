@@ -19,42 +19,84 @@ Shopify ──orders/create──▶ webhooks ──▶ status = recovered, sequ
 
 ## Operator setup (once per deployment)
 
-1. **Apply migrations** `071_shopify_checkout_recovery.sql` and
-   `072_redeem_invitation_recovery_tables.sql` (Supabase SQL editor or
+The product is the CRM. The Shopify app is only a connector: opening it
+from Shopify sends the merchant to the CRM, where they sign in (or sign
+up) and the store is attached to that CRM account.
+
+1. **Apply migrations** `071` to `074` (Supabase SQL editor or
    `supabase db push`).
-2. **Schedule the cron.** It uses the same secret as automations:
+2. **Accounts.** Clients get a CRM login in one of two ways:
+   - they sign up on the website (`/signup`), which is open by default, or
+   - you create it for them (operator console, coming next).
+
+   To stop self-service signup without a deploy:
+   `UPDATE platform_settings SET signup_mode = 'invite_only';`
+   In that mode only emails you provisioned and holders of a team invite
+   link can sign up. The database enforces this, not just the page.
+3. **Schedule the cron.** It uses the same secret as automations:
    ```
    */5 * * * *  curl -fsS -H "x-cron-secret: $AUTOMATION_CRON_SECRET" https://crm.example.com/api/recovery/cron
    ```
-3. **Create a Shopify app** (only needed for Shopify stores):
-   - In the Shopify Dev Dashboard (or Partner dashboard) create an app.
-     Distribution: **public, unlisted** (any merchant can install it from
-     your link), or **custom** if you onboard a handful of stores yourself.
-   - Set the redirect URL to `https://<your host>/api/shopify/callback`
-     and the app URL to `https://<your host>/recovery`.
-   - Declare the webhooks, including the three mandatory privacy topics.
-     See `shopify/shopify.app.toml.example`.
-   - **Request protected customer data access** (Level 2: name, email,
-     phone) for the app. Shopify does **not** include phone numbers in
-     checkout webhooks for public apps until this is approved. Without
-     it, every checkout lands as *Skipped: no phone number*.
-   - Set `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET` and
+4. **Create the Shopify app** in the Shopify Dev Dashboard, using
+   `shopify/shopify.app.toml.example`:
+   - App URL: `https://<your host>/api/shopify/install`, `embedded = false`
+   - Redirect URL: `https://<your host>/api/shopify/callback`
+   - Webhooks, including the three mandatory privacy topics.
+   - Set `SHOPIFY_API_KEY` (client id), `SHOPIFY_API_SECRET` and
      `NEXT_PUBLIC_SITE_URL` on the server.
+
+### Testing without Shopify approval
+
+You don't need any review to build and test end to end:
+
+1. Create the app in the Dev Dashboard but **don't pick a distribution
+   method yet**.
+2. Create a **development store** from the Dev Dashboard.
+3. In the app: *Settings → Access requests → Protected customer data →
+   Manage*. Select customer data plus name, email, phone and address, and
+   save. On development stores the data is available as soon as you save,
+   with no review. Without this step checkouts arrive with no phone
+   number and are skipped.
+4. Sign up on your CRM, open *Cart recovery → Connections*, enter the
+   development store's domain and approve. Or install the app on the
+   development store from the Dev Dashboard: Shopify opens
+   `/api/shopify/install`, which asks you to sign in and then connects.
+5. In the development store, enter a phone number at checkout and leave
+   without paying. The checkout appears under *Cart recovery → Checkouts*.
+
+### Going live
+
+Real (non-development) stores need the **public** distribution and
+Shopify's data-protection review for level 2 customer data (phone).
+Shopify says the review can take a couple of weeks: submit early.
+
+- **Unlisted** public app: merchants install it from a link you give
+  them. **Listed** on the App Store: stricter requirements, which may
+  include running embedded in Shopify admin and charging through
+  Shopify's billing. Check Shopify's current App Store requirements
+  before choosing listed.
+- **Clients you need live before approval:** create a *custom
+  distribution* app for that one store (no review, level 2 data granted
+  immediately) and register its client id and secret for that shop
+  (`shopify_app_credentials`, operator console). That shop then uses
+  its own app; every other shop uses the public one.
 
 ## Merchant setup (per tenant)
 
-1. **Settings → WhatsApp**: connect their own number (Phone Number ID,
+1. **Get a CRM login**: sign up on the website or ask you for one.
+2. **Settings → WhatsApp**: connect their own number (Phone Number ID,
    WABA ID, System User token).
-2. **Settings → Templates**: create a *Marketing* template and wait for
+3. **Settings → Templates**: create a *Marketing* template and wait for
    Meta's approval, e.g.
 
    > Hi {{1}}, you left {{2}} in your cart. Complete your order before it sells out!
    > [Button: Complete order → `https://their-store.myshopify.com/{{1}}`]
 
-3. **Cart recovery → Connections**: enter `their-store.myshopify.com` and
-   approve the install in Shopify. Other platforms: create an API key with
-   the `checkouts:write` scope and call the API below.
-4. **Cart recovery → Sequence**: add up to 5 follow-ups (e.g. 1 hour,
+4. **Connect the store**: install the app from Shopify and sign in when
+   asked, or enter `their-store.myshopify.com` under *Cart recovery →
+   Connections*. Other platforms: create an API key with the
+   `checkouts:write` scope and call the API below.
+5. **Cart recovery → Sequence**: add up to 5 follow-ups (e.g. 1 hour,
    24 hours, 72 hours), map template values, and switch it on.
 
 ## Behaviour

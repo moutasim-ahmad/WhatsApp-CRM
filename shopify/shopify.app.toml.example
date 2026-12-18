@@ -2,6 +2,11 @@
 # values in the Dev Dashboard). Replace crm.example.com with your
 # NEXT_PUBLIC_SITE_URL host and fill in client_id.
 #
+# embedded = false on purpose: the product is the CRM, not a page inside
+# Shopify admin. Opening the app from Shopify sends the merchant to
+# /api/shopify/install, which asks them to sign in to (or sign up for)
+# the CRM and then connects the store to that CRM account.
+#
 # Declaring webhooks here (app-specific subscriptions) is Shopify's
 # recommended path. The CRM also registers the non-privacy topics via the
 # Admin API at install time, so either alone works; the three privacy
@@ -9,7 +14,7 @@
 
 client_id = "YOUR_SHOPIFY_API_KEY"
 name = "WhatsApp Cart Recovery"
-application_url = "https://crm.example.com/recovery"
+application_url = "https://crm.example.com/api/shopify/install"
 embedded = false
 
 [access_scopes]

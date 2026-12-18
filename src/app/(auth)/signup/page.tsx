@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
+import { safeNextPath } from "@/lib/auth/callback";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,7 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { CheckCircle, LockKeyhole, UsersRound } from "lucide-react";
+import { CheckCircle, LockKeyhole, MessageSquare, UsersRound } from "lucide-react";
 
 // Same SHA-256 hex as hashInviteToken() on the server. The hash goes
 // into user metadata so the invite-only signup trigger (migration 073)
@@ -47,6 +48,7 @@ function SignupPageInner() {
   // sends the verified user to /join/<token> so they land on the
   // redeem step instead of being dropped on /dashboard.
   const inviteToken = searchParams.get("invite");
+  const nextAfter = safeNextPath(searchParams.get("next"), "/dashboard");
   const t = useTranslations("SignupPage");
 
   const [fullName, setFullName] = useState("");
@@ -57,6 +59,19 @@ function SignupPageInner() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const supabase = createClient();
+  // 'open' until told otherwise: the database trigger is what actually
+  // enforces invite-only mode, so a failed lookup only costs UX.
+  const [signupMode, setSignupMode] = useState<"open" | "invite_only">("open");
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase.rpc("signup_mode").then(({ data }) => {
+      if (!cancelled && data === "invite_only") setSignupMode("invite_only");
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [supabase]);
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +101,7 @@ function SignupPageInner() {
     // → Redirect URLs; see docs/auth-emails.md.
     const next = inviteToken
       ? `/join/${encodeURIComponent(inviteToken)}`
-      : "/dashboard";
+      : nextAfter;
     const emailRedirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
 
     const { error } = await supabase.auth.signUp({
@@ -108,7 +123,9 @@ function SignupPageInner() {
       // "Database error saving new user".
       setError(
         /database error/i.test(error.message)
-          ? t("inviteRejected")
+          ? inviteToken
+            ? t("inviteRejected")
+            : t("signupClosed")
           : error.message,
       );
       setLoading(false);
@@ -119,9 +136,9 @@ function SignupPageInner() {
     setLoading(false);
   };
 
-  // Accounts are created by the operator; only someone holding a team
-  // invite link can sign up themselves.
-  if (!inviteToken) {
+  // In invite_only mode accounts come from the operator; only someone
+  // holding a team invite link can sign up themselves.
+  if (!inviteToken && signupMode === "invite_only") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md border-border bg-card">
@@ -176,7 +193,9 @@ function SignupPageInner() {
               href={
                 inviteToken
                   ? `/login?invite=${encodeURIComponent(inviteToken)}`
-                  : "/login"
+                  : nextAfter !== "/dashboard"
+                    ? `/login?next=${encodeURIComponent(nextAfter)}`
+                    : "/login"
               }
             >
               <Button
@@ -197,13 +216,17 @@ function SignupPageInner() {
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="items-center text-center">
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            <UsersRound className="h-6 w-6 text-primary" />
+            {inviteToken ? (
+              <UsersRound className="h-6 w-6 text-primary" />
+            ) : (
+              <MessageSquare className="h-6 w-6 text-primary" />
+            )}
           </div>
           <CardTitle className="text-xl text-foreground">
-            {t("titleJoin")}
+            {inviteToken ? t("titleJoin") : t("title")}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            {t("descJoin")}
+            {inviteToken ? t("descJoin") : t("desc")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -289,7 +312,9 @@ function SignupPageInner() {
               href={
                 inviteToken
                   ? `/login?invite=${encodeURIComponent(inviteToken)}`
-                  : "/login"
+                  : nextAfter !== "/dashboard"
+                    ? `/login?next=${encodeURIComponent(nextAfter)}`
+                    : "/login"
               }
               className="text-primary hover:text-primary/80"
             >

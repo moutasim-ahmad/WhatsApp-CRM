@@ -34,9 +34,12 @@ export async function GET(request: Request) {
     ctx = await requireRole('admin')
   } catch (err) {
     if (err instanceof UnauthorizedError) {
-      // An install that starts from Shopify's side lands here without a
-      // CRM session: sign in first, then connect from the Recovery page.
-      return NextResponse.redirect(new URL('/login', base.appUrl))
+      // A merchant who installed the app from Shopify lands here with no
+      // CRM session: sign in (or sign up), then come straight back here
+      // to finish connecting. Only the shop is carried over.
+      const login = new URL('/login', base.appUrl)
+      login.searchParams.set('next', `/api/shopify/install?shop=${shop}`)
+      return NextResponse.redirect(login)
     }
     return toErrorResponse(err)
   }

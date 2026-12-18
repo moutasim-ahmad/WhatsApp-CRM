@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { safeNextPath } from "@/lib/auth/callback";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -36,6 +37,10 @@ function LoginPageInner() {
   // account. After a successful sign-in we send them to the join
   // page to accept rather than to /dashboard.
   const inviteToken = searchParams.get("invite");
+  // Where to go after signing in, e.g. back to /api/shopify/install
+  // when a merchant opened the app from their Shopify admin.
+  const next = safeNextPath(searchParams.get("next"), "/dashboard");
+  const connectingShop = next.startsWith("/api/shopify/install");
   const t = useTranslations("LoginPage");
   // Set by /auth/callback when an emailed link (confirmation, password
   // reset) could not be turned into a session — see src/lib/auth/callback.ts.
@@ -79,7 +84,7 @@ function LoginPageInner() {
     // reload the invite-accept flow already uses in join/[token].
     const destination = inviteToken
       ? `/join/${encodeURIComponent(inviteToken)}`
-      : "/dashboard";
+      : next;
     window.location.href = destination;
   };
 
@@ -105,6 +110,11 @@ function LoginPageInner() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="flex flex-col gap-4">
+            {connectingShop && (
+              <div className="rounded-lg border border-primary/20 bg-primary/10 px-4 py-3 text-sm text-foreground">
+                {t("connectShopifyHint")}
+              </div>
+            )}
             {linkErrorMessage && !error && (
               <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
                 {linkErrorMessage}
@@ -162,19 +172,21 @@ function LoginPageInner() {
             </Button>
           </form>
 
-          {/* Invite-only: a self-service signup link only makes sense
-              for someone carrying a team invitation. */}
-          {inviteToken && (
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              {t('noAccount')}{" "}
-              <Link
-                href={`/signup?invite=${encodeURIComponent(inviteToken)}`}
-                className="text-primary hover:text-primary/80"
-              >
-                {t('createAccount')}
-              </Link>
-            </p>
-          )}
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            {t('noAccount')}{" "}
+            <Link
+              href={
+                inviteToken
+                  ? `/signup?invite=${encodeURIComponent(inviteToken)}`
+                  : next !== "/dashboard"
+                    ? `/signup?next=${encodeURIComponent(next)}`
+                    : "/signup"
+              }
+              className="text-primary hover:text-primary/80"
+            >
+              {t('createAccount')}
+            </Link>
+          </p>
         </CardContent>
       </Card>
     </div>
