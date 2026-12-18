@@ -2327,7 +2327,10 @@
     "creating": "계정 만드는 중...",
     "submit": "계정 만들기",
     "haveAccount": "이미 계정이 있으신가요?",
-    "signIn": "로그인"
+    "signIn": "로그인",
+    "inviteOnlyTitle": "초대가 필요합니다",
+    "inviteOnlyDesc": "계정은 대행사가 만듭니다. 대행사에 접속 링크를 요청하거나 팀 관리자에게 초대 링크를 요청하세요.",
+    "inviteRejected": "이 초대는 더 이상 유효하지 않습니다. 팀 관리자에게 새 링크를 요청하세요."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "이메일을 확인하세요",
@@ -3139,7 +3142,7 @@
       "disconnectConfirm": "이 스토어의 연결을 해제할까요? 예정된 후속 메시지가 중단됩니다.",
       "disconnected": "스토어 연결이 해제되었습니다",
       "disconnectFailed": "스토어 연결을 해제하지 못했습니다",
-      "notConfigured": "이 서버에는 아직 Shopify가 설정되지 않았습니다. 관리자가 SHOPIFY_API_KEY와 SHOPIFY_API_SECRET을 추가해야 합니다.",
+      "notConfigured": "워크스페이스에 아직 Shopify가 설정되지 않았습니다. 대행사에 스토어 추가를 요청하세요.",
       "adminOnly": "관리자와 소유자만 스토어를 연결하거나 해제할 수 있습니다.",
       "apiTitle": "기타 스토어 (API)",
       "apiDesc": "WooCommerce, 자체 장바구니 등 다른 플랫폼은 checkouts:write 권한이 있는 API 키로 결제를 보낼 수 있습니다 (설정 → API 키)."
@@ -3152,7 +3155,8 @@
       "invalid_request": "Shopify가 불완전한 응답을 보냈습니다. 다시 시도하세요.",
       "token_failed": "Shopify가 연결을 거부했습니다. 다시 시도하세요.",
       "save_failed": "스토어를 저장하지 못했습니다. 다시 시도하세요.",
-      "webhooks_failed": "연결되었지만 Shopify가 이벤트 구독을 받아들이지 않았습니다. 스토어를 다시 연결하세요."
+      "webhooks_failed": "연결되었지만 Shopify가 이벤트 구독을 받아들이지 않았습니다. 스토어를 다시 연결하세요.",
+      "not_configured": "이 스토어에 대한 Shopify 앱이 아직 없습니다. 대행사에 추가를 요청하세요."
     }
   }
 }

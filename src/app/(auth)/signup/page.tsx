@@ -15,7 +15,19 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { MessageSquare, CheckCircle, UsersRound } from "lucide-react";
+import { CheckCircle, LockKeyhole, UsersRound } from "lucide-react";
+
+// Same SHA-256 hex as hashInviteToken() on the server. The hash goes
+// into user metadata so the invite-only signup trigger (migration 073)
+// can see the caller holds a live invitation; the plaintext token
+// never leaves the browser except in the /join link itself.
+async function hashInviteToken(token: string): Promise<string> {
+  const bytes = new TextEncoder().encode(token);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 // `useSearchParams` opts the component out of static prerendering
 // unless wrapped in Suspense — same pattern as /login.
@@ -83,13 +95,22 @@ function SignupPageInner() {
       options: {
         data: {
           full_name: fullName,
+          invite_token_hash: inviteToken
+            ? await hashInviteToken(inviteToken)
+            : undefined,
         },
         emailRedirectTo,
       },
     });
 
     if (error) {
-      setError(error.message);
+      // The invite-only trigger surfaces through GoTrue as a generic
+      // "Database error saving new user".
+      setError(
+        /database error/i.test(error.message)
+          ? t("inviteRejected")
+          : error.message,
+      );
       setLoading(false);
       return;
     }
@@ -97,6 +118,38 @@ function SignupPageInner() {
     setSuccess(true);
     setLoading(false);
   };
+
+  // Accounts are created by the operator; only someone holding a team
+  // invite link can sign up themselves.
+  if (!inviteToken) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <Card className="w-full max-w-md border-border bg-card">
+          <CardHeader className="items-center text-center">
+            <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+              <LockKeyhole className="h-6 w-6 text-primary" />
+            </div>
+            <CardTitle className="text-xl text-foreground">
+              {t("inviteOnlyTitle")}
+            </CardTitle>
+            <CardDescription className="text-muted-foreground">
+              {t("inviteOnlyDesc")}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/login">
+              <Button
+                variant="outline"
+                className="w-full border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {t("backToSignIn")}
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (success) {
     return (
@@ -144,17 +197,13 @@ function SignupPageInner() {
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="items-center text-center">
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            {inviteToken ? (
-              <UsersRound className="h-6 w-6 text-primary" />
-            ) : (
-              <MessageSquare className="h-6 w-6 text-primary" />
-            )}
+            <UsersRound className="h-6 w-6 text-primary" />
           </div>
           <CardTitle className="text-xl text-foreground">
-            {inviteToken ? t("titleJoin") : t("title")}
+            {t("titleJoin")}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
-            {inviteToken ? t("descJoin") : t("desc")}
+            {t("descJoin")}
           </CardDescription>
         </CardHeader>
         <CardContent>

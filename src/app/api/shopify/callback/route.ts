@@ -7,8 +7,9 @@ import {
   exchangeCodeForToken,
   fetchShopInfo,
   registerWebhooks,
-  shopifyConfig,
+  shopifyBaseConfig,
 } from '@/lib/shopify/admin-api'
+import { resolveShopifyApp } from '@/lib/shopify/app-credentials'
 import {
   NONCE_COOKIE,
   isValidShopDomain,
@@ -26,12 +27,12 @@ import {
  * The account comes from the state, never from the query.
  */
 export async function GET(request: Request) {
-  const cfg = shopifyConfig()
-  if (!cfg) return NextResponse.json({ error: 'Shopify is not configured' }, { status: 503 })
+  const base = shopifyBaseConfig()
+  if (!base) return NextResponse.json({ error: 'Shopify is not configured' }, { status: 503 })
 
   const url = new URL(request.url)
   const back = (code: string) => {
-    const res = NextResponse.redirect(new URL(`/recovery?shopify=${code}`, cfg.appUrl))
+    const res = NextResponse.redirect(new URL(`/recovery?shopify=${code}`, base.appUrl))
     res.cookies.delete({ name: NONCE_COOKIE, path: '/api/shopify' })
     return res
   }
@@ -40,10 +41,25 @@ export async function GET(request: Request) {
   const shop = params.get('shop')
   const code = params.get('code')
   if (!isValidShopDomain(shop) || !code) return back('invalid_request')
+
+  const db = supabaseAdmin()
+
+  // The shop picks which app's secret to check against; a forged shop
+  // gains nothing because the HMAC still has to match that secret.
+  let app
+  try {
+    app = await resolveShopifyApp(db, shop)
+  } catch (err) {
+    console.error('[shopify callback] app lookup failed:', err)
+    return back('save_failed')
+  }
+  if (!app) return back('not_configured')
+  const cfg = app.cfg
   if (!verifyOAuthQuery(params, cfg.apiSecret)) return back('invalid_signature')
 
   const state = verifyState(params.get('state'), cfg.apiSecret)
   if (!state || state.shop !== shop) return back('invalid_state')
+  if (app.accountId && app.accountId !== state.accountId) return back('shop_taken')
 
   const jar = await cookies()
   const cookieNonce = jar.get(NONCE_COOKIE)?.value ?? ''
@@ -58,8 +74,6 @@ export async function GET(request: Request) {
     console.error('[shopify callback] token exchange failed:', err)
     return back('token_failed')
   }
-
-  const db = supabaseAdmin()
 
   const { data: existing } = await db
     .from('shopify_stores')

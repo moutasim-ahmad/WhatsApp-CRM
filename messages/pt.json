@@ -2327,7 +2327,10 @@
     "creating": "Criando conta...",
     "submit": "Criar conta",
     "haveAccount": "Já tem uma conta?",
-    "signIn": "Entrar"
+    "signIn": "Entrar",
+    "inviteOnlyTitle": "Convite necessário",
+    "inviteOnlyDesc": "As contas são criadas pela sua agência. Peça seu link de acesso ou peça ao administrador da equipe um link de convite.",
+    "inviteRejected": "Este convite não é mais válido. Peça um novo link ao administrador da equipe."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Verifique seu e-mail",
@@ -3139,7 +3142,7 @@
       "disconnectConfirm": "Desconectar esta loja? Os acompanhamentos pendentes dela serão interrompidos.",
       "disconnected": "Loja desconectada",
       "disconnectFailed": "Não foi possível desconectar a loja",
-      "notConfigured": "O Shopify ainda não está configurado neste servidor. O administrador precisa adicionar SHOPIFY_API_KEY e SHOPIFY_API_SECRET.",
+      "notConfigured": "O Shopify ainda não está configurado para o seu espaço. Peça à sua agência para adicionar sua loja.",
       "adminOnly": "Somente administradores e proprietários podem conectar ou desconectar lojas.",
       "apiTitle": "Qualquer outra loja (API)",
       "apiDesc": "WooCommerce, carrinhos próprios e outras plataformas podem enviar checkouts com uma chave de API com o escopo checkouts:write (Configurações → Chaves de API)."
@@ -3152,7 +3155,8 @@
       "invalid_request": "O Shopify retornou uma resposta incompleta. Tente novamente.",
       "token_failed": "O Shopify recusou a conexão. Tente novamente.",
       "save_failed": "Não foi possível salvar a loja. Tente novamente.",
-      "webhooks_failed": "Conectada, mas o Shopify não aceitou as inscrições de eventos. Reconecte a loja."
+      "webhooks_failed": "Conectada, mas o Shopify não aceitou as inscrições de eventos. Reconecte a loja.",
+      "not_configured": "Ainda não há um app Shopify para esta loja. Peça à sua agência para adicioná-lo."
     }
   }
 }

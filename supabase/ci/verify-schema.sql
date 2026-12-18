@@ -46,6 +46,18 @@ BEGIN
     RAISE EXCEPTION 'claim_due_checkouts() is missing (migration 071)';
   END IF;
 
+  -- Agency mode (073): without this trigger anyone can sign up.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger
+     WHERE tgname = 'enforce_invite_only_signup'
+       AND tgrelid = 'auth.users'::regclass
+  ) THEN
+    RAISE EXCEPTION 'invite-only signup trigger is missing (migration 073)';
+  END IF;
+  IF to_regclass('public.shopify_app_credentials') IS NULL THEN
+    RAISE EXCEPTION 'shopify_app_credentials is missing (migration 073)';
+  END IF;
+
   -- Account scoping (017) is load-bearing for every RLS policy.
   IF to_regclass('public.accounts') IS NULL THEN
     RAISE EXCEPTION 'public.accounts is missing — migration 017 did not apply';

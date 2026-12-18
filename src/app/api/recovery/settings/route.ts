@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, requireRole, toErrorResponse } from '@/lib/auth/account'
 import { DEFAULT_SETTINGS, settingsFromRow, validateSettings } from '@/lib/recovery/settings'
-import { shopifyConfig } from '@/lib/shopify/admin-api'
+import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { shopifyAvailableFor } from '@/lib/shopify/app-credentials'
 
 /** Settings + whether this deployment can connect Shopify at all. */
 export async function GET() {
@@ -15,7 +16,7 @@ export async function GET() {
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     return NextResponse.json({
       settings: data ? settingsFromRow(data) : DEFAULT_SETTINGS,
-      shopify_configured: shopifyConfig() !== null,
+      shopify_configured: await shopifyAvailableFor(supabaseAdmin(), accountId),
     })
   } catch (err) {
     return toErrorResponse(err)

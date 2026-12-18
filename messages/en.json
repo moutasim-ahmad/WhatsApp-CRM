@@ -2327,7 +2327,10 @@
     "creating": "Creating account...",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "inviteOnlyTitle": "Invitation required",
+    "inviteOnlyDesc": "Accounts are set up by your agency. Ask them for your access link, or ask your team admin for an invite link.",
+    "inviteRejected": "This invitation is no longer valid. Ask your team admin for a new link."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Check your email",
@@ -3139,7 +3142,7 @@
       "disconnectConfirm": "Disconnect this store? Pending follow-ups for it will stop.",
       "disconnected": "Store disconnected",
       "disconnectFailed": "Could not disconnect the store",
-      "notConfigured": "Shopify is not set up on this server yet. The administrator needs to add SHOPIFY_API_KEY and SHOPIFY_API_SECRET.",
+      "notConfigured": "Shopify isn't set up for your workspace yet. Ask your agency to add your store.",
       "adminOnly": "Only admins and owners can connect or disconnect stores.",
       "apiTitle": "Any other store (API)",
       "apiDesc": "WooCommerce, custom carts and other platforms can send checkouts with an API key that has the checkouts:write scope (Settings → API keys)."
@@ -3152,7 +3155,8 @@
       "invalid_request": "Shopify returned an incomplete response. Try again.",
       "token_failed": "Shopify refused the connection. Try again.",
       "save_failed": "The store could not be saved. Try again.",
-      "webhooks_failed": "Connected, but Shopify did not accept the event subscriptions. Reconnect the store."
+      "webhooks_failed": "Connected, but Shopify did not accept the event subscriptions. Reconnect the store.",
+      "not_configured": "No Shopify app is set up for this store yet. Ask your agency to add it."
     }
   }
 }

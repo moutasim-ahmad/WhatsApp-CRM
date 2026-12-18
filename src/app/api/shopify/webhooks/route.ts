@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
-import { shopifyConfig } from '@/lib/shopify/admin-api'
+import { resolveShopifyApp } from '@/lib/shopify/app-credentials'
 import { mapShopifyCheckout, mapShopifyOrder } from '@/lib/shopify/payloads'
 import { isValidShopDomain, verifyWebhookHmac } from '@/lib/shopify/security'
 import { markRecovered, upsertCheckout } from '@/lib/recovery/store'
@@ -17,17 +17,28 @@ import { normalizeRecoveryPhone } from '@/lib/recovery/checkout'
  * we want Shopify to retry.
  */
 export async function POST(request: Request) {
-  const cfg = shopifyConfig()
-  if (!cfg) return NextResponse.json({ error: 'not configured' }, { status: 503 })
-
   // The HMAC is over the exact bytes — read raw before parsing.
   const raw = await request.text()
-  if (!verifyWebhookHmac(raw, request.headers.get('x-shopify-hmac-sha256'), cfg.apiSecret)) {
+  const topic = (request.headers.get('x-shopify-topic') ?? '').toLowerCase()
+  const shop = (request.headers.get('x-shopify-shop-domain') ?? '').toLowerCase()
+
+  const db = supabaseAdmin()
+
+  // Each client store may be on its own custom app, so the secret is
+  // chosen by the (not yet trusted) shop header. Choosing it buys an
+  // attacker nothing: the signature must still match that secret.
+  let app
+  try {
+    app = await resolveShopifyApp(db, isValidShopDomain(shop) ? shop : null)
+  } catch (err) {
+    console.error('[shopify webhook] app lookup failed:', err)
+    return NextResponse.json({ error: 'temporarily unavailable' }, { status: 500 })
+  }
+  if (!app) return NextResponse.json({ error: 'not configured' }, { status: 503 })
+  if (!verifyWebhookHmac(raw, request.headers.get('x-shopify-hmac-sha256'), app.cfg.apiSecret)) {
     return NextResponse.json({ error: 'invalid signature' }, { status: 401 })
   }
 
-  const topic = (request.headers.get('x-shopify-topic') ?? '').toLowerCase()
-  const shop = (request.headers.get('x-shopify-shop-domain') ?? '').toLowerCase()
   if (!isValidShopDomain(shop)) return NextResponse.json({ ok: true, ignored: 'shop' })
 
   let payload: unknown
@@ -36,8 +47,6 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ ok: true, ignored: 'body' })
   }
-
-  const db = supabaseAdmin()
 
   try {
     // Privacy topics are answered even for shops we no longer hold.

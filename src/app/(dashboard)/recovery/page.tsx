@@ -29,6 +29,7 @@ const CALLBACK_CODES = [
   'token_failed',
   'save_failed',
   'webhooks_failed',
+  'not_configured',
 ] as const
 
 const CHECKOUT_COLUMNS =

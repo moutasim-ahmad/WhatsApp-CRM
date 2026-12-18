@@ -19,19 +19,35 @@ export interface ShopifyAppConfig {
 export const DEFAULT_SCOPES = 'read_orders,read_customers,read_checkouts'
 export const DEFAULT_API_VERSION = '2026-10'
 
-/** Null when the deployment has not configured a Shopify app. */
-export function shopifyConfig(): ShopifyAppConfig | null {
-  const apiKey = process.env.SHOPIFY_API_KEY?.trim()
-  const apiSecret = process.env.SHOPIFY_API_SECRET?.trim()
+/** Deployment-wide settings shared by every Shopify app we talk to. */
+export interface ShopifyBaseConfig {
+  scopes: string
+  apiVersion: string
+  appUrl: string
+}
+
+/** Null when NEXT_PUBLIC_SITE_URL is missing (callbacks need it). */
+export function shopifyBaseConfig(): ShopifyBaseConfig | null {
   const appUrl = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || '').trim()
-  if (!apiKey || !apiSecret || !appUrl) return null
+  if (!appUrl) return null
   return {
-    apiKey,
-    apiSecret,
     scopes: process.env.SHOPIFY_SCOPES?.trim() || DEFAULT_SCOPES,
     apiVersion: process.env.SHOPIFY_API_VERSION?.trim() || DEFAULT_API_VERSION,
     appUrl: appUrl.replace(/\/+$/, ''),
   }
+}
+
+/**
+ * The deployment-wide app from env (a public or unlisted app shared by
+ * every store). Null when not configured — per-client custom apps
+ * (see app-credentials.ts) work without it.
+ */
+export function shopifyConfig(): ShopifyAppConfig | null {
+  const base = shopifyBaseConfig()
+  const apiKey = process.env.SHOPIFY_API_KEY?.trim()
+  const apiSecret = process.env.SHOPIFY_API_SECRET?.trim()
+  if (!base || !apiKey || !apiSecret) return null
+  return { ...base, apiKey, apiSecret }
 }
 
 export function authorizeUrl(cfg: ShopifyAppConfig, shop: string, state: string): string {

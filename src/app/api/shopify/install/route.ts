@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { requireRole, UnauthorizedError, toErrorResponse } from '@/lib/auth/account'
-import { authorizeUrl, shopifyConfig } from '@/lib/shopify/admin-api'
+import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { authorizeUrl, shopifyBaseConfig } from '@/lib/shopify/admin-api'
+import { resolveShopifyApp } from '@/lib/shopify/app-credentials'
 import { NONCE_COOKIE, normalizeShopDomain, signState, STATE_TTL_MS } from '@/lib/shopify/security'
 
 /**
@@ -14,10 +16,10 @@ import { NONCE_COOKIE, normalizeShopDomain, signState, STATE_TTL_MS } from '@/li
  */
 export async function GET(request: Request) {
   const url = new URL(request.url)
-  const cfg = shopifyConfig()
-  if (!cfg) {
+  const base = shopifyBaseConfig()
+  if (!base) {
     return NextResponse.json(
-      { error: 'Shopify is not configured on this server (SHOPIFY_API_KEY / SHOPIFY_API_SECRET / NEXT_PUBLIC_SITE_URL).' },
+      { error: 'Shopify is not configured on this server (NEXT_PUBLIC_SITE_URL).' },
       { status: 503 },
     )
   }
@@ -34,10 +36,25 @@ export async function GET(request: Request) {
     if (err instanceof UnauthorizedError) {
       // An install that starts from Shopify's side lands here without a
       // CRM session: sign in first, then connect from the Recovery page.
-      return NextResponse.redirect(new URL('/login', cfg.appUrl))
+      return NextResponse.redirect(new URL('/login', base.appUrl))
     }
     return toErrorResponse(err)
   }
+
+  const back = (code: string) =>
+    NextResponse.redirect(new URL(`/recovery?tab=connections&shopify=${code}`, base.appUrl))
+
+  let app
+  try {
+    app = await resolveShopifyApp(supabaseAdmin(), shop)
+  } catch (err) {
+    console.error('[shopify install] app lookup failed:', err)
+    return back('save_failed')
+  }
+  if (!app) return back('not_configured')
+  // A per-client app is reserved for the client the operator picked.
+  if (app.accountId && app.accountId !== ctx.accountId) return back('shop_taken')
+  const cfg = app.cfg
 
   const { state, nonce } = signState(
     { accountId: ctx.accountId, userId: ctx.userId, shop },
