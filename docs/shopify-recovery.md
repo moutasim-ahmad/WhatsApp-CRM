@@ -25,14 +25,21 @@ up) and the store is attached to that CRM account.
 
 1. **Apply migrations** `071` to `074` (Supabase SQL editor or
    `supabase db push`).
-2. **Accounts.** Clients get a CRM login in one of two ways:
-   - they sign up on the website (`/signup`), which is open by default, or
-   - you create it for them (operator console, coming next).
+2. **Operator console.** Set `PLATFORM_ADMIN_EMAILS` to your own email
+   and sign up with it (signup is open by default). A **Clients** item
+   then appears in your sidebar (`/platform`): every workspace with its
+   WhatsApp, Shopify and recovery status, plus:
+   - **New client**: creates the workspace and owner and gives you a
+     one-time link to send them for setting a password (expires in about
+     an hour; make a new one with *Access link*).
+   - **Public signup** switch: *open* lets anyone sign up on `/signup`;
+     *invite only* limits signup to clients you create and team-invite
+     links. The database enforces this, not just the page.
+   - **Own Shopify app**: registers a custom-distribution app for one
+     store (see *Going live*).
 
-   To stop self-service signup without a deploy:
-   `UPDATE platform_settings SET signup_mode = 'invite_only';`
-   In that mode only emails you provisioned and holders of a team invite
-   link can sign up. The database enforces this, not just the page.
+   Clients get a CRM login either way: they sign up on the website, or
+   you create it for them.
 3. **Schedule the cron.** It uses the same secret as automations:
    ```
    */5 * * * *  curl -fsS -H "x-cron-secret: $AUTOMATION_CRON_SECRET" https://crm.example.com/api/recovery/cron
@@ -77,8 +84,7 @@ Shopify says the review can take a couple of weeks: submit early.
   before choosing listed.
 - **Clients you need live before approval:** create a *custom
   distribution* app for that one store (no review, level 2 data granted
-  immediately) and register its client id and secret for that shop
-  (`shopify_app_credentials`, operator console). That shop then uses
+  immediately) and register its client id and secret under *Clients → Own Shopify app*. That shop then uses
   its own app; every other shop uses the public one.
 
 ## Merchant setup (per tenant)

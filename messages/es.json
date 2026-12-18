@@ -43,7 +43,8 @@
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
     "menuSignOut": "Cerrar sesión",
-    "recovery": "Recuperar carritos"
+    "recovery": "Recuperar carritos",
+    "platform": "Clientes"
   },
   "Header": {
     "dashboard": "Panel",
@@ -60,7 +61,9 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "recovery": "Recuperar carritos",
+    "platform": "Clientes"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -3160,5 +3163,56 @@
       "webhooks_failed": "Conectada, pero Shopify no aceptó las suscripciones de eventos. Vuelve a conectar la tienda.",
       "not_configured": "Aún no hay una app de Shopify para esta tienda. Pide a tu agencia que la añada."
     }
+  },
+  "Platform": {
+    "title": "Clientes",
+    "subtitle": "Todos los espacios de esta plataforma. Solo los operadores ven esta página.",
+    "loading": "Cargando…",
+    "forbidden": "Esta página solo está disponible para operadores de la plataforma.",
+    "loadFailed": "No se pudieron cargar los clientes.",
+    "signupOpen": "Registro público: abierto",
+    "signupInviteOnly": "Registro público: solo con invitación",
+    "settingsFailed": "No se pudo cambiar el registro",
+    "newClient": "Nuevo cliente",
+    "newClientDesc": "Crea el espacio y su propietario. Recibirás un enlace de un solo uso para enviarle; le permite crear su contraseña.",
+    "clientName": "Nombre del cliente",
+    "ownerEmail": "Correo del propietario",
+    "ownerName": "Nombre del propietario",
+    "create": "Crear cliente",
+    "creating": "Creando…",
+    "created": "Cliente creado",
+    "createFailed": "No se pudo crear el cliente",
+    "linkTitle": "Enlace de acceso para {client}",
+    "linkDesc": "Envíalo al propietario. Funciona una vez y caduca en aproximadamente una hora; si caduca, crea otro desde la lista.",
+    "copied": "Copiado",
+    "dismiss": "Cerrar",
+    "linkFailed": "No se pudo crear el enlace",
+    "colClient": "Cliente",
+    "colOwner": "Propietario",
+    "colWhatsapp": "WhatsApp",
+    "colShopify": "Shopify",
+    "colRecovery": "Recuperación",
+    "colRecovered": "Recuperado (30 días)",
+    "empty": "Aún no hay clientes.",
+    "members": "{count, plural, one {# miembro} other {# miembros}}",
+    "lastSignIn": "Último acceso: {date}",
+    "never": "nunca",
+    "connected": "Conectado",
+    "notConnected": "Sin conectar",
+    "uninstalled": "desinstalada",
+    "on": "Activa",
+    "off": "Inactiva",
+    "recoveredOf": "{recovered} de {messaged} contactados",
+    "accessLink": "Enlace de acceso",
+    "addApp": "App de Shopify propia",
+    "ownApp": "app propia: {shop}",
+    "remove": "quitar",
+    "appRemoveConfirm": "¿Quitar la app de Shopify personalizada de {shop}?",
+    "appHelp": "Para una tienda que debe funcionar antes de que se apruebe la app pública: crea una app de distribución personalizada para esa tienda en tu Dev Dashboard de Shopify y pega aquí su client id y secret. Esa tienda se conectará con su propia app.",
+    "clientId": "Client id",
+    "clientSecret": "Client secret",
+    "saveApp": "Guardar app",
+    "appSaved": "App de Shopify guardada",
+    "appFailed": "No se pudo guardar la app de Shopify"
   }
 }

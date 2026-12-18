@@ -43,7 +43,8 @@
     "menuProfile": "프로필",
     "menuSettings": "설정",
     "menuSignOut": "로그아웃",
-    "recovery": "장바구니 복구"
+    "recovery": "장바구니 복구",
+    "platform": "클라이언트"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -60,7 +61,9 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "recovery": "장바구니 복구",
+    "platform": "클라이언트"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -3160,5 +3163,56 @@
       "webhooks_failed": "연결되었지만 Shopify가 이벤트 구독을 받아들이지 않았습니다. 스토어를 다시 연결하세요.",
       "not_configured": "이 스토어에 대한 Shopify 앱이 아직 없습니다. 대행사에 추가를 요청하세요."
     }
+  },
+  "Platform": {
+    "title": "클라이언트",
+    "subtitle": "이 플랫폼의 모든 워크스페이스입니다. 운영자만 이 페이지를 볼 수 있습니다.",
+    "loading": "불러오는 중…",
+    "forbidden": "이 페이지는 플랫폼 운영자만 사용할 수 있습니다.",
+    "loadFailed": "클라이언트를 불러오지 못했습니다.",
+    "signupOpen": "공개 가입: 열림",
+    "signupInviteOnly": "공개 가입: 초대 전용",
+    "settingsFailed": "가입 설정을 변경하지 못했습니다",
+    "newClient": "새 클라이언트",
+    "newClientDesc": "워크스페이스와 소유자를 만듭니다. 소유자에게 보낼 일회용 링크가 생성되며, 이 링크로 비밀번호를 설정합니다.",
+    "clientName": "클라이언트 이름",
+    "ownerEmail": "소유자 이메일",
+    "ownerName": "소유자 이름",
+    "create": "클라이언트 만들기",
+    "creating": "만드는 중…",
+    "created": "클라이언트를 만들었습니다",
+    "createFailed": "클라이언트를 만들지 못했습니다",
+    "linkTitle": "{client} 접속 링크",
+    "linkDesc": "소유자에게 보내세요. 한 번만 사용할 수 있으며 약 1시간 후 만료됩니다. 만료되면 목록에서 새로 만드세요.",
+    "copied": "복사됨",
+    "dismiss": "닫기",
+    "linkFailed": "링크를 만들지 못했습니다",
+    "colClient": "클라이언트",
+    "colOwner": "소유자",
+    "colWhatsapp": "WhatsApp",
+    "colShopify": "Shopify",
+    "colRecovery": "장바구니 복구",
+    "colRecovered": "복구 금액 (30일)",
+    "empty": "아직 클라이언트가 없습니다.",
+    "members": "{count, plural, other {멤버 #명}}",
+    "lastSignIn": "마지막 로그인: {date}",
+    "never": "없음",
+    "connected": "연결됨",
+    "notConnected": "연결 안 됨",
+    "uninstalled": "제거됨",
+    "on": "켜짐",
+    "off": "꺼짐",
+    "recoveredOf": "메시지 {messaged}건 중 {recovered}건",
+    "accessLink": "접속 링크",
+    "addApp": "전용 Shopify 앱",
+    "ownApp": "전용 앱: {shop}",
+    "remove": "삭제",
+    "appRemoveConfirm": "{shop}의 커스텀 Shopify 앱을 삭제할까요?",
+    "appHelp": "공개 앱 승인 전에 운영해야 하는 스토어용입니다. Shopify Dev Dashboard에서 해당 스토어 전용 커스텀 배포 앱을 만들고 client id와 secret을 여기에 붙여 넣으세요. 그 스토어는 전용 앱으로 연결됩니다.",
+    "clientId": "Client id",
+    "clientSecret": "Client secret",
+    "saveApp": "앱 저장",
+    "appSaved": "Shopify 앱을 저장했습니다",
+    "appFailed": "Shopify 앱을 저장하지 못했습니다"
   }
 }

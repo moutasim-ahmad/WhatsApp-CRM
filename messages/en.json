@@ -43,7 +43,8 @@
     "menuProfile": "Profile",
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
-    "recovery": "Cart recovery"
+    "recovery": "Cart recovery",
+    "platform": "Clients"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -60,7 +61,9 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "recovery": "Cart recovery",
+    "platform": "Clients"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -3160,5 +3163,56 @@
       "webhooks_failed": "Connected, but Shopify did not accept the event subscriptions. Reconnect the store.",
       "not_configured": "No Shopify app is set up for this store yet. Ask your agency to add it."
     }
+  },
+  "Platform": {
+    "title": "Clients",
+    "subtitle": "Every workspace on this platform. Only operators can see this page.",
+    "loading": "Loading…",
+    "forbidden": "This page is only available to platform operators.",
+    "loadFailed": "Could not load clients.",
+    "signupOpen": "Public signup: open",
+    "signupInviteOnly": "Public signup: invite only",
+    "settingsFailed": "Could not change the signup setting",
+    "newClient": "New client",
+    "newClientDesc": "Creates the workspace and its owner. You get a one-time link to send them; it lets them set a password.",
+    "clientName": "Client name",
+    "ownerEmail": "Owner email",
+    "ownerName": "Owner name",
+    "create": "Create client",
+    "creating": "Creating…",
+    "created": "Client created",
+    "createFailed": "Could not create the client",
+    "linkTitle": "Access link for {client}",
+    "linkDesc": "Send this to the owner. It works once and expires after about an hour; make a new one from the list if it does.",
+    "copied": "Copied",
+    "dismiss": "Dismiss",
+    "linkFailed": "Could not create a link",
+    "colClient": "Client",
+    "colOwner": "Owner",
+    "colWhatsapp": "WhatsApp",
+    "colShopify": "Shopify",
+    "colRecovery": "Cart recovery",
+    "colRecovered": "Recovered (30 days)",
+    "empty": "No clients yet.",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "lastSignIn": "Last sign-in: {date}",
+    "never": "never",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "uninstalled": "uninstalled",
+    "on": "On",
+    "off": "Off",
+    "recoveredOf": "{recovered} of {messaged} messaged",
+    "accessLink": "Access link",
+    "addApp": "Own Shopify app",
+    "ownApp": "own app: {shop}",
+    "remove": "remove",
+    "appRemoveConfirm": "Remove the custom Shopify app for {shop}?",
+    "appHelp": "For a store that must go live before the public app is approved: create a custom-distribution app for that one store in your Shopify Dev Dashboard and paste its client id and secret here. That store then connects through its own app.",
+    "clientId": "Client id",
+    "clientSecret": "Client secret",
+    "saveApp": "Save app",
+    "appSaved": "Shopify app saved",
+    "appFailed": "Could not save the Shopify app"
   }
 }
