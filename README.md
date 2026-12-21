@@ -14,6 +14,7 @@ Donauskas). This fork adds:
 - **`POST /api/v1/checkouts`** for WooCommerce and custom stores.
 
 Setup and behaviour: [docs/shopify-recovery.md](./docs/shopify-recovery.md).
+Features built and planned: [SPECS.md](./SPECS.md).
 
 ---
 
